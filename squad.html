@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introduction – TopBin Fantasy</title>
+  <title>Squad – TopBin Fantasy</title>
 
-  <!-- Geist Font -->
+  <!-- Geist & Geist Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -22,6 +22,7 @@
         extend: {
           fontFamily: {
             sans: ['Geist', '"Geist Fallback"', 'system-ui', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             bg: '#09090b',
@@ -56,7 +57,21 @@
       color: #fafafa;
     }
 
-    /* Subtle custom scrollbar */
+    /* Subtle dark pitch styling */
+    .pitch-surface {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.08) 0%, transparent 65%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 48px,
+          transparent 48px,
+          transparent 96px
+        ),
+        #0b110e;
+    }
+
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -73,26 +88,42 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-bg text-textBody">
+<body class="min-h-screen bg-bg text-textBody flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-50 w-full border-b border-borderSubtle/60 bg-bg/95 backdrop-blur">
-    <div class="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
-      <!-- Left Nav Links -->
-      <nav class="flex items-center gap-6 overflow-x-auto no-scrollbar">
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Home</a>
-        <a href="#" class="nav-text text-textPrimary whitespace-nowrap">Docs</a>
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Scoring</a>
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Leagues</a>
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Stats</a>
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Directory</a>
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Rules</a>
-        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Create</a>
-      </nav>
+  <header class="sticky top-0 z-50 w-full bg-bg/95 backdrop-blur border-b border-borderSubtle/40 lg:border-b-0">
+    <div class="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4 sm:px-6 gap-3">
+      <!-- Left Nav Links + Mobile Left Panel Toggle -->
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Mobile Toggle Button for Left Panel -->
+        <button
+          type="button"
+          id="mobile-left-toggle"
+          onclick="toggleLeftPanel(true)"
+          class="lg:hidden inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-surface px-2.5 py-1.5 text-xs font-medium text-textPrimary hover:bg-surfaceHover transition-colors shrink-0"
+          aria-expanded="false"
+          aria-controls="left-panel"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 9h16M4 15h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <nav class="flex items-center gap-5 overflow-x-auto no-scrollbar">
+          <a href="index.html" class="nav-text hover:text-white transition-colors whitespace-nowrap">Home</a>
+          <a href="index.html" class="nav-text hover:text-white transition-colors whitespace-nowrap">Docs</a>
+          <a href="squad.html" class="nav-text text-textPrimary whitespace-nowrap">Squad</a>
+          <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Leagues</a>
+          <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Stats</a>
+          <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Directory</a>
+          <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Typeset</a>
+          <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Create</a>
+        </nav>
+      </div>
 
       <!-- Right Actions -->
-      <div class="flex items-center gap-3 ml-4 shrink-0">
-        <!-- Search Box -->
+      <div class="flex items-center gap-3 shrink-0">
         <button
           type="button"
           class="hidden md:flex items-center justify-between w-56 lg:w-64 rounded-lg bg-surface border border-borderSubtle/70 px-3 py-1.5 text-sm text-textBody hover:bg-surfaceHover transition-colors"
@@ -100,7 +131,6 @@
           <span>Search documentation...</span>
         </button>
 
-        <!-- Stat / Community Link -->
         <a
           href="#"
           class="hidden sm:flex items-center gap-1.5 text-sm font-medium text-textPrimary hover:opacity-80 transition-opacity px-2"
@@ -113,7 +143,6 @@
 
         <span class="hidden sm:block h-4 w-px bg-borderSubtle"></span>
 
-        <!-- Theme / Icon Button -->
         <button
           type="button"
           class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full text-textPrimary hover:bg-surface transition-colors"
@@ -124,205 +153,525 @@
             <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>
           </svg>
         </button>
-
-        <!-- Primary CTA -->
-        <button
-          type="button"
-          class="inline-flex items-center gap-1 rounded-lg bg-textPrimary px-3 py-1.5 text-sm font-medium text-black hover:bg-white/90 transition-colors"
-        >
-          <span>+ New</span>
-        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main 3-Column Documentation Layout -->
-  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_260px] gap-8 lg:gap-12 pt-8 pb-16">
+  <!-- Mobile Backdrop for Left Panel Drawer -->
+  <div
+    id="left-panel-backdrop"
+    onclick="toggleLeftPanel(false)"
+    class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden lg:hidden"
+  ></div>
 
-      <!-- Left Sidebar -->
-      <aside class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-4">
-        <div class="space-y-6">
-          <div>
-            <h4 class="text-xs font-medium text-textMuted mb-2.5 px-2.5">Sections</h4>
-            <ul class="space-y-1">
-              <li>
-                <a href="#" class="nav-text block rounded-lg bg-surfaceHover px-2.5 py-1.5">
-                  Introduction
-                </a>
-              </li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Scoring Rules</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Draft Formats</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Getting Started</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Transfers</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Chips & Boosts</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Prizes</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">API</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Community</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Changelog</a></li>
-            </ul>
+  <!-- 3-Panel App Workspace -->
+  <div class="mx-auto flex-1 w-full max-w-[1600px] px-4 sm:px-6 pb-4 pt-2">
+    <div class="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)_340px] gap-4 min-h-[calc(100vh-5rem)]">
+
+      <!-- ===================================== -->
+      <!-- LEFT DIV (Left as-is for you to edit) -->
+      <!-- Hidden on mobile until button clicked -->
+      <!-- ===================================== -->
+      <aside
+        id="left-panel"
+        class="hidden lg:flex flex-col justify-between gap-2 rounded-2xl border border-borderSubtle/80 bg-[#0d0d0f] p-3
+               max-lg:fixed max-lg:inset-y-3 max-lg:left-3 max-lg:z-50 max-lg:w-64 max-lg:overflow-y-auto max-lg:shadow-2xl"
+      >
+        <div class="space-y-2">
+          <!-- Menu Button (+ close button visible only on mobile) -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="flex-1 flex items-center justify-between rounded-xl border border-borderSubtle bg-surface px-3 py-2.5 text-sm font-medium text-textPrimary hover:bg-surfaceHover transition-colors"
+            >
+              <span>Menu</span>
+              <svg class="w-4 h-4 text-textBody" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 9h16M4 15h16"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="toggleLeftPanel(false)"
+              class="lg:hidden flex items-center justify-center h-10 w-10 rounded-xl border border-borderSubtle bg-surface text-textPrimary hover:bg-surfaceHover transition-colors"
+              aria-label="Close menu"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
           </div>
 
-          <div>
-            <h4 class="text-xs font-medium text-textMuted mb-2.5 px-2.5">Positions</h4>
-            <ul class="space-y-1">
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Goalkeepers</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Defenders</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 text-textMuted hover:text-textPrimary transition-colors">Midfielders</a></li>
-              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 text-textMuted hover:text-textPrimary transition-colors">Forwards</a></li>
-            </ul>
+          <!-- Measure -->
+          <div class="rounded-xl border border-borderSubtle/80 bg-surface/60 divide-y divide-borderSubtle/70 overflow-hidden">
+            <button
+              type="button"
+              class="w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-surfaceHover transition-colors"
+            >
+              <div>
+                <div class="text-xs text-textMuted">Measure</div>
+                <div class="text-sm font-medium text-textPrimary">80ch</div>
+              </div>
+              <span class="text-xs text-textBody font-mono">↔</span>
+            </button>
+          </div>
+
+          <!-- Fonts -->
+          <div class="rounded-xl border border-borderSubtle/80 bg-surface/60 divide-y divide-borderSubtle/70 overflow-hidden">
+            <div class="flex items-center justify-between px-3 py-2.5">
+              <div>
+                <div class="text-xs text-textMuted">Heading</div>
+                <div class="text-sm font-medium text-textPrimary">Geist</div>
+              </div>
+              <span class="text-sm font-medium text-textPrimary">Aa</span>
+            </div>
+            <div class="flex items-center justify-between px-3 py-2.5">
+              <div>
+                <div class="text-xs text-textMuted">Body</div>
+                <div class="text-sm font-medium text-textPrimary">Geist</div>
+              </div>
+              <span class="text-sm font-medium text-textPrimary">Aa</span>
+            </div>
+            <div class="flex items-center justify-between px-3 py-2.5">
+              <div>
+                <div class="text-xs text-textMuted">Mono</div>
+                <div class="text-sm font-medium text-textPrimary">Geist Mono</div>
+              </div>
+              <span class="text-sm font-mono text-textPrimary">Aa</span>
+            </div>
+          </div>
+
+          <!-- Size / Leading / Flow -->
+          <div class="rounded-xl border border-borderSubtle/80 bg-surface/60 divide-y divide-borderSubtle/70 overflow-hidden">
+            <button
+              type="button"
+              class="w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-surfaceHover transition-colors"
+            >
+              <div>
+                <div class="text-xs text-textMuted">Size</div>
+                <div class="text-sm font-medium text-textPrimary">15px</div>
+              </div>
+              <span class="text-xs font-medium text-textPrimary">T<sub class="text-[10px]">T</sub></span>
+            </button>
+            <button
+              type="button"
+              class="w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-surfaceHover transition-colors"
+            >
+              <div>
+                <div class="text-xs text-textMuted">Leading</div>
+                <div class="text-sm font-medium text-textPrimary">Regular (1.75)</div>
+              </div>
+              <span class="text-xs text-textBody">Ā</span>
+            </button>
+            <button
+              type="button"
+              class="w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-surfaceHover transition-colors"
+            >
+              <div>
+                <div class="text-xs text-textMuted">Flow</div>
+                <div class="text-sm font-medium text-textPrimary">Regular (1.25em)</div>
+              </div>
+              <span class="text-xs text-textBody">I</span>
+            </button>
           </div>
         </div>
+
+        <!-- Bottom Shuffle Button -->
+        <button
+          type="button"
+          class="w-full rounded-xl bg-textPrimary px-3 py-2.5 text-sm font-medium text-black hover:bg-white/90 transition-colors mt-2"
+        >
+          Shuffle
+        </button>
       </aside>
 
-      <!-- Center Content -->
-      <main class="min-w-0 max-w-2xl">
-        <!-- Title + Action Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <h1 class="text-3xl font-semibold tracking-tight text-textPrimary">Introduction</h1>
+      <!-- ===================================== -->
+      <!-- MIDDLE DIV: Squad on Pitch            -->
+      <!-- ===================================== -->
+      <main class="rounded-2xl border border-borderSubtle/80 bg-[#0d0d0f] flex flex-col overflow-hidden">
+        <!-- Squad Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-borderSubtle/60">
+          <div>
+            <h1 class="text-base font-semibold text-textPrimary leading-tight">Starting XI</h1>
+            <p class="text-xs text-textMuted mt-0.5">Select players from the panel to fill your TopBin squad</p>
+          </div>
 
-          <div class="flex items-center gap-2">
-            <div class="inline-flex items-center rounded-lg border border-borderSubtle bg-surface text-sm text-textPrimary">
-              <button
-                type="button"
-                onclick="copyPageUrl()"
-                class="flex items-center gap-2 px-3 py-1.5 hover:bg-surfaceHover rounded-l-lg transition-colors"
-              >
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span id="copy-label">Copy Page</span>
-              </button>
-              <button
-                type="button"
-                class="px-2 py-1.5 border-l border-borderSubtle hover:bg-surfaceHover rounded-r-lg transition-colors"
-                aria-label="More options"
-              >
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
-              </button>
+          <div class="flex items-center gap-2 text-xs">
+            <div class="rounded-lg border border-borderSubtle bg-surface px-2.5 py-1.5 font-mono text-textPrimary">
+              <span class="text-textMuted mr-1">Squad</span><span id="squad-count">0</span>/11
             </div>
-
-            <button
-              type="button"
-              class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-surface text-textPrimary hover:bg-surfaceHover transition-colors"
-              aria-label="Previous page"
+            <div class="rounded-lg border border-borderSubtle bg-surface px-2.5 py-1.5 font-mono text-textPrimary">
+              <span class="text-textMuted mr-1">Budget</span>$<span id="budget-left">100.0</span>m
+            </div>
+            <select
+              id="formation-select"
+              onchange="changeFormation(this.value)"
+              class="rounded-lg border border-borderSubtle bg-surface px-2.5 py-1.5 text-xs font-medium text-textPrimary focus:outline-none hover:bg-surfaceHover"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m15 18-6-6 6-6"/>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-surface text-textPrimary hover:bg-surfaceHover transition-colors"
-              aria-label="Next page"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m9 18 6-6-6-6"/>
-              </svg>
-            </button>
+              <option value="4-3-3">4-3-3</option>
+              <option value="4-4-2">4-4-2</option>
+              <option value="3-4-3">3-4-3</option>
+            </select>
           </div>
         </div>
 
-        <!-- Lead Paragraph -->
-        <p class="text-[16px] leading-[24px] text-textBody mb-8">
-          TopBin Fantasy is a competitive, stats-driven fantasy football platform built for managers
-          who care about every pass, tackle, and top-corner finish. Real-time data. Fair scoring.
-        </p>
+        <!-- Pitch Canvas -->
+        <div class="flex-1 p-3 sm:p-5 flex items-center justify-center">
+          <div class="pitch-surface relative w-full max-w-[680px] min-h-[540px] sm:min-h-[600px] rounded-xl border border-borderSubtle/80 overflow-hidden flex flex-col justify-between py-6 px-3 sm:px-6">
+            <!-- Pitch Markings -->
+            <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/10"></div>
+            <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-white/10"></div>
+            <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-44 h-16 border-b border-x border-white/10 rounded-b-lg"></div>
+            <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-44 h-16 border-t border-x border-white/10 rounded-t-lg"></div>
 
-        <!-- Body Copy -->
-        <div class="space-y-6 text-[16px] leading-[24px] text-textBody">
-          <p class="font-semibold text-textPrimary">
-            This is not just another pick-and-pray game. It is how you build a championship squad.
-          </p>
+            <!-- Dynamic Formation Rows -->
+            <div id="pitch-rows" class="relative z-10 flex flex-col justify-between flex-1 gap-6">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
 
-          <p>
-            You know how most traditional fantasy platforms work: you pick a template team, wait all
-            weekend for a single goal bonus, and watch luck decide your mini-league.
-          </p>
+        <!-- Bottom Action Bar -->
+        <div class="px-4 sm:px-5 py-3 border-t border-borderSubtle/60 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="clearSquad()"
+            class="rounded-lg border border-borderSubtle bg-surface px-3 py-1.5 text-xs font-medium text-textBody hover:text-textPrimary hover:bg-surfaceHover transition-colors"
+          >
+            Clear Pitch
+          </button>
 
-          <p>
-            This approach works well until you want a platform that rewards tactical knowledge
-            and actual on-pitch impact.
-            <strong class="font-semibold text-textPrimary">
-              Often, you end up managing around rigid deadlines, unclear bonus point systems, or
-              leagues that lose momentum halfway through the season.
-            </strong>
-          </p>
-
-          <p>
-            This is what TopBin Fantasy aims to solve. It is built around the following principles:
-          </p>
-
-          <ul class="list-disc pl-6 space-y-4">
-            <li id="transparent-scoring">
-              <strong class="font-semibold text-textPrimary">Transparent Scoring:</strong> Every point is tied to clear, live match events you can inspect in real time.
-            </li>
-            <li id="flexible-leagues">
-              <strong class="font-semibold text-textPrimary">Flexible Leagues:</strong> Run classic head-to-head matchups, draft rooms, or custom private tournaments.
-            </li>
-            <li id="real-time-updates">
-              <strong class="font-semibold text-textPrimary">Real-Time Updates:</strong> Live score recalculations and provisional bonus points as the match unfolds.
-            </li>
-            <li id="fair-defaults">
-              <strong class="font-semibold text-textPrimary">Fair Defaults:</strong> Balanced player pricing and smart auto-substitution rules out of the box.
-            </li>
-            <li id="mobile-ready">
-              <strong class="font-semibold text-textPrimary">Built for Managers:</strong> Fast lineup edits, transfer deadlines, and push alerts wherever you follow the game.
-            </li>
-          </ul>
+          <button
+            type="button"
+            onclick="autoFillSquad()"
+            class="rounded-lg bg-textPrimary px-3.5 py-1.5 text-xs font-medium text-black hover:bg-white/90 transition-colors"
+          >
+            Auto-Fill XI
+          </button>
         </div>
       </main>
 
-      <!-- Right Sidebar (On This Page + Promo Card) -->
-      <aside class="hidden lg:block sticky top-20 self-start space-y-8">
-        <div>
-          <h4 class="text-sm font-medium text-textPrimary mb-3">On This Page</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#transparent-scoring" class="text-textBody hover:text-textPrimary transition-colors">Transparent Scoring</a></li>
-            <li><a href="#flexible-leagues" class="text-textBody hover:text-textPrimary transition-colors">Flexible Leagues</a></li>
-            <li><a href="#real-time-updates" class="text-textBody hover:text-textPrimary transition-colors">Real-Time Updates</a></li>
-            <li><a href="#fair-defaults" class="text-textBody hover:text-textPrimary transition-colors">Fair Defaults</a></li>
-            <li><a href="#mobile-ready" class="text-textBody hover:text-textPrimary transition-colors">Built for Managers</a></li>
-          </ul>
+      <!-- ===================================== -->
+      <!-- RIGHT DIV: Player Selection Panel     -->
+      <!-- ===================================== -->
+      <aside class="rounded-2xl border border-borderSubtle/80 bg-[#0d0d0f] flex flex-col overflow-hidden max-h-[680px] lg:max-h-[calc(100vh-5rem)]">
+        <!-- Header & Position Tabs -->
+        <div class="p-3.5 border-b border-borderSubtle/60 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-textPrimary">Players</h2>
+            <span class="text-xs font-mono text-textMuted" id="available-count">0 shown</span>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative">
+            <input
+              id="player-search"
+              type="text"
+              oninput="renderPlayerList()"
+              placeholder="Search player or club..."
+              class="w-full rounded-lg border border-borderSubtle bg-surface px-3 py-2 text-xs text-textPrimary placeholder:text-textMuted focus:outline-none focus:border-textMuted"
+            />
+          </div>
+
+          <!-- Position Filter Tabs -->
+          <div id="pos-tabs" class="grid grid-cols-5 gap-1 rounded-lg bg-surface p-1 border border-borderSubtle/70">
+            <button type="button" data-pos="ALL" onclick="setFilter('ALL')" class="pos-tab rounded-md py-1 text-[11px] font-medium bg-surfaceHover text-textPrimary">All</button>
+            <button type="button" data-pos="GK" onclick="setFilter('GK')" class="pos-tab rounded-md py-1 text-[11px] font-medium text-textBody hover:text-textPrimary">GK</button>
+            <button type="button" data-pos="DEF" onclick="setFilter('DEF')" class="pos-tab rounded-md py-1 text-[11px] font-medium text-textBody hover:text-textPrimary">DEF</button>
+            <button type="button" data-pos="MID" onclick="setFilter('MID')" class="pos-tab rounded-md py-1 text-[11px] font-medium text-textBody hover:text-textPrimary">MID</button>
+            <button type="button" data-pos="FWD" onclick="setFilter('FWD')" class="pos-tab rounded-md py-1 text-[11px] font-medium text-textBody hover:text-textPrimary">FWD</button>
+          </div>
         </div>
 
-        <!-- Feature / CTA Card -->
-        <div class="rounded-xl bg-surface border border-borderSubtle/60 p-5 space-y-3">
-          <h5 class="text-[15px] font-semibold leading-snug text-textPrimary">
-            Launch your TopBin Fantasy league today
-          </h5>
-          <p class="text-sm leading-relaxed text-textBody">
-            Invite friends, set custom scoring rules, and track live gameweek standings from kickoff to full time.
-          </p>
-          <p class="text-sm leading-relaxed text-textBody">
-            Everything you need to run a competitive season in one clean dashboard.
-          </p>
-          <div class="pt-1">
-            <a
-              href="#"
-              class="inline-flex items-center justify-center rounded-lg bg-surfaceHover border border-borderSubtle px-3.5 py-1.5 text-sm font-medium text-textPrimary hover:bg-[#2a2a2e] transition-colors"
-            >
-              Create League
-            </a>
-          </div>
+        <!-- Scrollable Player List -->
+        <div id="player-list" class="flex-1 overflow-y-auto p-3 space-y-2">
+          <!-- Populated by JS -->
         </div>
       </aside>
 
     </div>
   </div>
 
+  <!-- Toast Message -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden rounded-lg border border-borderSubtle bg-surface px-3.5 py-2 text-xs font-medium text-textPrimary shadow-xl"
+  ></div>
+
   <script>
-    function copyPageUrl() {
-      const label = document.getElementById('copy-label');
-      navigator.clipboard?.writeText(window.location.href).catch(() => {});
-      label.textContent = 'Copied!';
-      setTimeout(() => {
-        label.textContent = 'Copy Page';
-      }, 1600);
+    // Sample player pool (swap with your real API/data later)
+    const PLAYERS = [
+      { id: 1, name: 'Raya', club: 'ARS', pos: 'GK', price: 5.5, pts: 142 },
+      { id: 2, name: 'Alisson', club: 'LIV', pos: 'GK', price: 5.5, pts: 138 },
+      { id: 3, name: 'Pickford', club: 'EVE', pos: 'GK', price: 4.8, pts: 121 },
+
+      { id: 4, name: 'Saliba', club: 'ARS', pos: 'DEF', price: 6.0, pts: 151 },
+      { id: 5, name: 'Van Dijk', club: 'LIV', pos: 'DEF', price: 6.2, pts: 149 },
+      { id: 6, name: 'Gabriel', club: 'ARS', pos: 'DEF', price: 6.0, pts: 146 },
+      { id: 7, name: 'Alexander-Arnold', club: 'LIV', pos: 'DEF', price: 7.0, pts: 162 },
+      { id: 8, name: 'Gvardiol', club: 'MCI', pos: 'DEF', price: 5.9, pts: 135 },
+      { id: 9, name: 'Porro', club: 'TOT', pos: 'DEF', price: 5.4, pts: 128 },
+
+      { id: 10, name: 'Salah', club: 'LIV', pos: 'MID', price: 12.8, pts: 241 },
+      { id: 11, name: 'Palmer', club: 'CHE', pos: 'MID', price: 10.6, pts: 224 },
+      { id: 12, name: 'Saka', club: 'ARS', pos: 'MID', price: 10.0, pts: 205 },
+      { id: 13, name: 'Odegaard', club: 'ARS', pos: 'MID', price: 8.2, pts: 164 },
+      { id: 14, name: 'Mbeumo', club: 'BRE', pos: 'MID', price: 7.5, pts: 158 },
+      { id: 15, name: 'B. Fernandes', club: 'MUN', pos: 'MID', price: 8.3, pts: 160 },
+
+      { id: 16, name: 'Haaland', club: 'MCI', pos: 'FWD', price: 14.5, pts: 238 },
+      { id: 17, name: 'Isak', club: 'NEW', pos: 'FWD', price: 8.7, pts: 179 },
+      { id: 18, name: 'Watkins', club: 'AVL', pos: 'FWD', price: 8.9, pts: 184 },
+      { id: 19, name: 'Solanke', club: 'TOT', pos: 'FWD', price: 7.5, pts: 148 },
+      { id: 20, name: 'Cunha', club: 'WOL', pos: 'FWD', price: 6.8, pts: 144 },
+    ];
+
+    const FORMATIONS = {
+      '4-3-3': { FWD: 3, MID: 3, DEF: 4, GK: 1 },
+      '4-4-2': { FWD: 2, MID: 4, DEF: 4, GK: 1 },
+      '3-4-3': { FWD: 3, MID: 4, DEF: 3, GK: 1 },
+    };
+
+    const BUDGET_TOTAL = 100.0;
+    let currentFormation = '4-3-3';
+    let activeFilter = 'ALL';
+    let selectedSquad = {
+      GK: [],
+      DEF: [],
+      MID: [],
+      FWD: [],
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
     }
+
+    function toggleLeftPanel(show) {
+      const panel = document.getElementById('left-panel');
+      const backdrop = document.getElementById('left-panel-backdrop');
+      const btn = document.getElementById('mobile-left-toggle');
+      if (show) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        backdrop.classList.remove('hidden');
+        btn?.setAttribute('aria-expanded', 'true');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        backdrop.classList.add('hidden');
+        btn?.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function getAllSelectedIds() {
+      return Object.values(selectedSquad).flat().map(p => p.id);
+    }
+
+    function getSpentBudget() {
+      return Object.values(selectedSquad).flat().reduce((sum, p) => sum + p.price, 0);
+    }
+
+    function updateStats() {
+      const count = getAllSelectedIds().length;
+      const left = Math.max(0, BUDGET_TOTAL - getSpentBudget());
+      document.getElementById('squad-count').textContent = count;
+      document.getElementById('budget-left').textContent = left.toFixed(1);
+    }
+
+    function setFilter(pos) {
+      activeFilter = pos;
+      document.querySelectorAll('.pos-tab').forEach(btn => {
+        const isActive = btn.dataset.pos === pos;
+        btn.className = isActive
+          ? 'pos-tab rounded-md py-1 text-[11px] font-medium bg-surfaceHover text-textPrimary'
+          : 'pos-tab rounded-md py-1 text-[11px] font-medium text-textBody hover:text-textPrimary';
+      });
+      renderPlayerList();
+    }
+
+    function addPlayer(playerId) {
+      const player = PLAYERS.find(p => p.id === playerId);
+      if (!player) return;
+
+      if (getAllSelectedIds().includes(player.id)) {
+        showToast(`${player.name} is already in your squad`);
+        return;
+      }
+
+      const limit = FORMATIONS[currentFormation][player.pos];
+      if (selectedSquad[player.pos].length >= limit) {
+        showToast(`All ${limit} ${player.pos} slots are full`);
+        return;
+      }
+
+      if (getSpentBudget() + player.price > BUDGET_TOTAL) {
+        showToast('Not enough budget remaining');
+        return;
+      }
+
+      selectedSquad[player.pos].push(player);
+      renderPitch();
+      renderPlayerList();
+      updateStats();
+    }
+
+    function removePlayer(pos, playerId) {
+      selectedSquad[pos] = selectedSquad[pos].filter(p => p.id !== playerId);
+      renderPitch();
+      renderPlayerList();
+      updateStats();
+    }
+
+    function changeFormation(formation) {
+      currentFormation = formation;
+      // Trim any position slots that exceed the new formation
+      Object.keys(FORMATIONS[formation]).forEach(pos => {
+        const max = FORMATIONS[formation][pos];
+        if (selectedSquad[pos].length > max) {
+          selectedSquad[pos] = selectedSquad[pos].slice(0, max);
+        }
+      });
+      renderPitch();
+      renderPlayerList();
+      updateStats();
+    }
+
+    function clearSquad() {
+      selectedSquad = { GK: [], DEF: [], MID: [], FWD: [] };
+      renderPitch();
+      renderPlayerList();
+      updateStats();
+    }
+
+    function autoFillSquad() {
+      clearSquad();
+      const order = ['GK', 'DEF', 'MID', 'FWD'];
+      order.forEach(pos => {
+        const needed = FORMATIONS[currentFormation][pos];
+        const candidates = PLAYERS.filter(p => p.pos === pos).slice(0, needed);
+        candidates.forEach(p => {
+          if (getSpentBudget() + p.price <= BUDGET_TOTAL) {
+            selectedSquad[pos].push(p);
+          }
+        });
+      });
+      renderPitch();
+      renderPlayerList();
+      updateStats();
+    }
+
+    function renderPitch() {
+      const container = document.getElementById('pitch-rows');
+      const rows = ['FWD', 'MID', 'DEF', 'GK'];
+
+      container.innerHTML = rows.map(pos => {
+        const slotCount = FORMATIONS[currentFormation][pos];
+        const playersInPos = selectedSquad[pos];
+
+        const slotsHtml = Array.from({ length: slotCount }).map((_, idx) => {
+          const p = playersInPos[idx];
+          if (p) {
+            return `
+              <div class="group relative flex flex-col items-center w-20 sm:w-24">
+                <button
+                  type="button"
+                  onclick="removePlayer('${pos}', ${p.id})"
+                  title="Remove ${p.name}"
+                  class="absolute -top-1.5 -right-0.5 z-20 hidden group-hover:flex h-5 w-5 items-center justify-center rounded-full bg-surface border border-borderSubtle text-[10px] text-textPrimary hover:bg-red-500/80 transition-colors"
+                >×</button>
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-surface border border-white/25 flex items-center justify-center text-xs font-semibold text-textPrimary shadow-md">
+                  ${p.club}
+                </div>
+                <div class="mt-1.5 w-full rounded-md bg-bg/95 border border-borderSubtle px-1.5 py-0.5 text-center">
+                  <div class="text-[11px] font-medium text-textPrimary truncate">${p.name}</div>
+                  <div class="text-[10px] font-mono text-textMuted">$${p.price.toFixed(1)}m</div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="setFilter('${pos}')"
+              class="flex flex-col items-center w-20 sm:w-24 opacity-80 hover:opacity-100 transition-opacity"
+            >
+              <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-surface/60 border border-dashed border-white/25 flex items-center justify-center text-xs font-medium text-textMuted hover:border-textPrimary hover:text-textPrimary transition-colors">
+                +
+              </div>
+              <div class="mt-1.5 rounded-md bg-bg/70 border border-borderSubtle/60 px-2 py-0.5 text-[10px] font-mono text-textMuted">
+                ${pos}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `<div class="flex items-center justify-center gap-2 sm:gap-5">${slotsHtml}</div>`;
+      }).join('');
+    }
+
+    function renderPlayerList() {
+      const query = document.getElementById('player-search').value.trim().toLowerCase();
+      const selectedIds = getAllSelectedIds();
+
+      const filtered = PLAYERS.filter(p => {
+        const matchesPos = activeFilter === 'ALL' || p.pos === activeFilter;
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.club.toLowerCase().includes(query);
+        return matchesPos && matchesQuery;
+      });
+
+      document.getElementById('available-count').textContent = `${filtered.length} shown`;
+
+      const listEl = document.getElementById('player-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center text-xs text-textMuted">No players match your filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const isAdded = selectedIds.includes(p.id);
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-borderSubtle/70 bg-surface/70 px-3 py-2.5 hover:bg-surfaceHover transition-colors">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-textPrimary truncate">${p.name}</span>
+                <span class="rounded bg-bg border border-borderSubtle px-1.5 py-0.5 text-[10px] font-mono text-textMuted">${p.pos}</span>
+              </div>
+              <div class="text-xs text-textMuted mt-0.5 font-mono">
+                ${p.club} · ${p.pts} pts · $${p.price.toFixed(1)}m
+              </div>
+            </div>
+
+            ${
+              isAdded
+                ? `<button
+                    type="button"
+                    onclick="removePlayer('${p.pos}', ${p.id})"
+                    class="shrink-0 rounded-lg border border-borderSubtle bg-bg px-2.5 py-1 text-xs font-medium text-textBody hover:text-textPrimary transition-colors"
+                  >Remove</button>`
+                : `<button
+                    type="button"
+                    onclick="addPlayer(${p.id})"
+                    class="shrink-0 rounded-lg bg-textPrimary px-2.5 py-1 text-xs font-medium text-black hover:bg-white/90 transition-colors"
+                  >Add</button>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initial render
+    renderPitch();
+    renderPlayerList();
+    updateStats();
   </script>
 </body>
 </html>
+  
+  
