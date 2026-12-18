@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction – TopBin Fantasy</title>
+
+  <!-- Geist Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', '"Geist Fallback"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bg: '#09090b',
+            surface: '#141415',
+            surfaceHover: '#1f1f22',
+            borderSubtle: '#262626',
+            textPrimary: '#fafafa',
+            textBody: '#a1a1a1',
+            textMuted: '#71717a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: Geist, "Geist Fallback", system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      color: #a1a1a1;
+      background-color: #09090b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nav-text {
+      font-family: Geist, "Geist Fallback", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: #fafafa;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bg text-textBody">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 w-full border-b border-borderSubtle/60 bg-bg/95 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Left Nav Links -->
+      <nav class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Home</a>
+        <a href="#" class="nav-text text-textPrimary whitespace-nowrap">Docs</a>
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Scoring</a>
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Leagues</a>
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Stats</a>
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Directory</a>
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Rules</a>
+        <a href="#" class="nav-text hover:text-white transition-colors whitespace-nowrap">Create</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3 ml-4 shrink-0">
+        <!-- Search Box -->
+        <button
+          type="button"
+          class="hidden md:flex items-center justify-between w-56 lg:w-64 rounded-lg bg-surface border border-borderSubtle/70 px-3 py-1.5 text-sm text-textBody hover:bg-surfaceHover transition-colors"
+        >
+          <span>Search documentation...</span>
+        </button>
+
+        <!-- Stat / Community Link -->
+        <a
+          href="#"
+          class="hidden sm:flex items-center gap-1.5 text-sm font-medium text-textPrimary hover:opacity-80 transition-opacity px-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>131k</span>
+        </a>
+
+        <span class="hidden sm:block h-4 w-px bg-borderSubtle"></span>
+
+        <!-- Theme / Icon Button -->
+        <button
+          type="button"
+          class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full text-textPrimary hover:bg-surface transition-colors"
+          aria-label="Toggle theme"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <!-- Primary CTA -->
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 rounded-lg bg-textPrimary px-3 py-1.5 text-sm font-medium text-black hover:bg-white/90 transition-colors"
+        >
+          <span>+ New</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Documentation Layout -->
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_260px] gap-8 lg:gap-12 pt-8 pb-16">
+
+      <!-- Left Sidebar -->
+      <aside class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-4">
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-xs font-medium text-textMuted mb-2.5 px-2.5">Sections</h4>
+            <ul class="space-y-1">
+              <li>
+                <a href="#" class="nav-text block rounded-lg bg-surfaceHover px-2.5 py-1.5">
+                  Introduction
+                </a>
+              </li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Scoring Rules</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Draft Formats</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Getting Started</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Transfers</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Chips & Boosts</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Prizes</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">API</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Community</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Changelog</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-medium text-textMuted mb-2.5 px-2.5">Positions</h4>
+            <ul class="space-y-1">
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Goalkeepers</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 hover:bg-surface transition-colors">Defenders</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 text-textMuted hover:text-textPrimary transition-colors">Midfielders</a></li>
+              <li><a href="#" class="nav-text block rounded-lg px-2.5 py-1.5 text-textMuted hover:text-textPrimary transition-colors">Forwards</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Content -->
+      <main class="min-w-0 max-w-2xl">
+        <!-- Title + Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h1 class="text-3xl font-semibold tracking-tight text-textPrimary">Introduction</h1>
+
+          <div class="flex items-center gap-2">
+            <div class="inline-flex items-center rounded-lg border border-borderSubtle bg-surface text-sm text-textPrimary">
+              <button
+                type="button"
+                onclick="copyPageUrl()"
+                class="flex items-center gap-2 px-3 py-1.5 hover:bg-surfaceHover rounded-l-lg transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-label">Copy Page</span>
+              </button>
+              <button
+                type="button"
+                class="px-2 py-1.5 border-l border-borderSubtle hover:bg-surfaceHover rounded-r-lg transition-colors"
+                aria-label="More options"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-surface text-textPrimary hover:bg-surfaceHover transition-colors"
+              aria-label="Previous page"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-surface text-textPrimary hover:bg-surfaceHover transition-colors"
+              aria-label="Next page"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lead Paragraph -->
+        <p class="text-[16px] leading-[24px] text-textBody mb-8">
+          TopBin Fantasy is a competitive, stats-driven fantasy football platform built for managers
+          who care about every pass, tackle, and top-corner finish. Real-time data. Fair scoring.
+        </p>
+
+        <!-- Body Copy -->
+        <div class="space-y-6 text-[16px] leading-[24px] text-textBody">
+          <p class="font-semibold text-textPrimary">
+            This is not just another pick-and-pray game. It is how you build a championship squad.
+          </p>
+
+          <p>
+            You know how most traditional fantasy platforms work: you pick a template team, wait all
+            weekend for a single goal bonus, and watch luck decide your mini-league.
+          </p>
+
+          <p>
+            This approach works well until you want a platform that rewards tactical knowledge
+            and actual on-pitch impact.
+            <strong class="font-semibold text-textPrimary">
+              Often, you end up managing around rigid deadlines, unclear bonus point systems, or
+              leagues that lose momentum halfway through the season.
+            </strong>
+          </p>
+
+          <p>
+            This is what TopBin Fantasy aims to solve. It is built around the following principles:
+          </p>
+
+          <ul class="list-disc pl-6 space-y-4">
+            <li id="transparent-scoring">
+              <strong class="font-semibold text-textPrimary">Transparent Scoring:</strong> Every point is tied to clear, live match events you can inspect in real time.
+            </li>
+            <li id="flexible-leagues">
+              <strong class="font-semibold text-textPrimary">Flexible Leagues:</strong> Run classic head-to-head matchups, draft rooms, or custom private tournaments.
+            </li>
+            <li id="real-time-updates">
+              <strong class="font-semibold text-textPrimary">Real-Time Updates:</strong> Live score recalculations and provisional bonus points as the match unfolds.
+            </li>
+            <li id="fair-defaults">
+              <strong class="font-semibold text-textPrimary">Fair Defaults:</strong> Balanced player pricing and smart auto-substitution rules out of the box.
+            </li>
+            <li id="mobile-ready">
+              <strong class="font-semibold text-textPrimary">Built for Managers:</strong> Fast lineup edits, transfer deadlines, and push alerts wherever you follow the game.
+            </li>
+          </ul>
+        </div>
+      </main>
+
+      <!-- Right Sidebar (On This Page + Promo Card) -->
+      <aside class="hidden lg:block sticky top-20 self-start space-y-8">
+        <div>
+          <h4 class="text-sm font-medium text-textPrimary mb-3">On This Page</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#transparent-scoring" class="text-textBody hover:text-textPrimary transition-colors">Transparent Scoring</a></li>
+            <li><a href="#flexible-leagues" class="text-textBody hover:text-textPrimary transition-colors">Flexible Leagues</a></li>
+            <li><a href="#real-time-updates" class="text-textBody hover:text-textPrimary transition-colors">Real-Time Updates</a></li>
+            <li><a href="#fair-defaults" class="text-textBody hover:text-textPrimary transition-colors">Fair Defaults</a></li>
+            <li><a href="#mobile-ready" class="text-textBody hover:text-textPrimary transition-colors">Built for Managers</a></li>
+          </ul>
+        </div>
+
+        <!-- Feature / CTA Card -->
+        <div class="rounded-xl bg-surface border border-borderSubtle/60 p-5 space-y-3">
+          <h5 class="text-[15px] font-semibold leading-snug text-textPrimary">
+            Launch your TopBin Fantasy league today
+          </h5>
+          <p class="text-sm leading-relaxed text-textBody">
+            Invite friends, set custom scoring rules, and track live gameweek standings from kickoff to full time.
+          </p>
+          <p class="text-sm leading-relaxed text-textBody">
+            Everything you need to run a competitive season in one clean dashboard.
+          </p>
+          <div class="pt-1">
+            <a
+              href="#"
+              class="inline-flex items-center justify-center rounded-lg bg-surfaceHover border border-borderSubtle px-3.5 py-1.5 text-sm font-medium text-textPrimary hover:bg-[#2a2a2e] transition-colors"
+            >
+              Create League
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    function copyPageUrl() {
+      const label = document.getElementById('copy-label');
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      label.textContent = 'Copied!';
+      setTimeout(() => {
+        label.textContent = 'Copy Page';
+      }, 1600);
+    }
+  </script>
+</body>
+</html>
